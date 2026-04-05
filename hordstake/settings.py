@@ -8,7 +8,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-hordstake-change-in-p
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['hordstake.onrender.com']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
