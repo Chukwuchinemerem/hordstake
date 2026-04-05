@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Crypto Wallets – Admin – Hordstake{% endblock %}
+{% block body %}
+<div class="admin-layout">
+  {% include 'admin_panel/sidebar.html' %}
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div><h1 style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:#0b1f3a;">Crypto Deposit Wallets</h1><p style="font-size:.76rem;color:#94a3b8;margin-top:2px;">Set the wallet addresses users send funds to</p></div>
+    </div>
+    <div style="padding:24px;">
+      <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin-bottom:24px;font-size:.84rem;color:#1d4ed8;">
+        ℹ️ These are the wallet addresses displayed to users when they make a deposit. Keep them accurate and always double-check before saving.
+      </div>
+
+      <!-- Pre-configured coin cards -->
+      {% for coin_data in coins %}
+      <div class="card" style="padding:28px;margin-bottom:20px;border-left:4px solid {% if coin_data.coin == 'BTC' %}#f7931a{% elif coin_data.coin == 'ETH' %}#627eea{% elif coin_data.coin == 'TON' %}#0088cc{% else %}#26a17b{% endif %};">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+          <div style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;
+            {% if coin_data.coin == 'BTC' %}background:#fff7ed;
+            {% elif coin_data.coin == 'ETH' %}background:#eff6ff;
+            {% elif coin_data.coin == 'TON' %}background:#e0f2fe;
+            {% else %}background:#f0fdf4;{% endif %}">
+            {% if coin_data.coin == 'BTC' %}₿{% elif coin_data.coin == 'ETH' %}Ξ{% elif coin_data.coin == 'TON' %}💎{% else %}₮{% endif %}
+          </div>
+          <div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:800;color:#0b1f3a;">{{ coin_data.label }}</div>
+            <div style="font-size:.78rem;color:#64748b;">{{ coin_data.network }}</div>
+          </div>
+          {% if coin_data.wallet %}
+          <div style="margin-left:auto;">
+            <span class="badge {% if coin_data.wallet.is_active %}badge-green{% else %}badge-gray{% endif %}">
+              {% if coin_data.wallet.is_active %}Active{% else %}Inactive{% endif %}
+            </span>
+          </div>
+          {% endif %}
+        </div>
+        <form method="post" action="{% url 'admin_wallet_save' %}" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="hidden" name="coin" value="{{ coin_data.coin }}">
+          <input type="hidden" name="network" value="{{ coin_data.network }}">
+          <div style="margin-bottom:14px;">
+            <label class="inp-label">Wallet Address</label>
+            <input type="text" name="address" class="inp" placeholder="Paste {{ coin_data.label }} wallet address here..." value="{{ coin_data.wallet.address|default:'' }}" required>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" name="is_active" {% if coin_data.wallet.is_active or not coin_data.wallet %}checked{% endif %} style="width:16px;height:16px;accent-color:#c0392b;">
+              <span style="font-size:.84rem;font-weight:600;color:#334155;">Show this wallet to users</span>
+            </label>
+            <button type="submit" class="btn-red" style="padding:10px 24px;border-radius:8px;font-size:.83rem;border:none;cursor:pointer;">Save {{ coin_data.label }} Wallet</button>
+          </div>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

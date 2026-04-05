@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Site Settings – Admin – Hordstake{% endblock %}
+{% block body %}
+<div class="admin-layout">
+  {% include 'admin_panel/sidebar.html' %}
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div><h1 style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:#0b1f3a;">Site Settings</h1><p style="font-size:.76rem;color:#94a3b8;margin-top:2px;">Global platform configuration</p></div>
+    </div>
+    <div style="padding:24px;max-width:780px;">
+      <form method="post">
+        {% csrf_token %}
+        <!-- Branding -->
+        <div class="card" style="padding:28px;margin-bottom:20px;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:.92rem;font-weight:800;color:#0b1f3a;margin-bottom:18px;display:flex;align-items:center;gap:8px;">
+            <span style="width:28px;height:28px;background:#fef2f2;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;">🏷️</span> Branding
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div><label class="inp-label">Site Name</label><input type="text" name="site_name" value="{{ settings.site_name }}" class="inp" required></div>
+            <div><label class="inp-label">Tagline</label><input type="text" name="site_tagline" value="{{ settings.site_tagline }}" class="inp"></div>
+          </div>
+          <div style="margin-bottom:16px;"><label class="inp-label">Hero Title (shown on homepage)</label><input type="text" name="hero_title" value="{{ settings.hero_title }}" class="inp"></div>
+          <div><label class="inp-label">Hero Subtitle</label><textarea name="hero_subtitle" class="inp" rows="3" style="resize:vertical;">{{ settings.hero_subtitle }}</textarea></div>
+        </div>
+        <!-- Contact -->
+        <div class="card" style="padding:28px;margin-bottom:20px;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:.92rem;font-weight:800;color:#0b1f3a;margin-bottom:18px;display:flex;align-items:center;gap:8px;">
+            <span style="width:28px;height:28px;background:#eff6ff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;">📞</span> Contact & Support
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div><label class="inp-label">Support Email</label><input type="email" name="support_email" value="{{ settings.support_email }}" class="inp"></div>
+            <div><label class="inp-label">WhatsApp Number</label><input type="text" name="support_whatsapp" value="{{ settings.support_whatsapp }}" class="inp" placeholder="+15794784529"></div>
+            <div><label class="inp-label">Telegram Handle</label><input type="text" name="support_telegram" value="{{ settings.support_telegram }}" class="inp" placeholder="@yourtelegram"></div>
+          </div>
+        </div>
+        <!-- Financial -->
+        <div class="card" style="padding:28px;margin-bottom:20px;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:.92rem;font-weight:800;color:#0b1f3a;margin-bottom:18px;display:flex;align-items:center;gap:8px;">
+            <span style="width:28px;height:28px;background:#f0fdf4;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;">💰</span> Financial Rules
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+            <div>
+              <label class="inp-label">Min. Deposit (USD)</label>
+              <input type="number" name="minimum_deposit" value="{{ settings.minimum_deposit }}" class="inp" min="1" step="0.01" required>
+            </div>
+            <div>
+              <label class="inp-label">Min. Withdrawal (USD)</label>
+              <input type="number" name="minimum_withdrawal" value="{{ settings.minimum_withdrawal }}" class="inp" min="1" step="0.01" required>
+            </div>
+            <div>
+              <label class="inp-label">Referral Bonus (%)</label>
+              <input type="number" name="referral_bonus_percent" value="{{ settings.referral_bonus_percent }}" class="inp" min="0" max="100" step="0.01" required>
+            </div>
+          </div>
+        </div>
+        <!-- Maintenance -->
+        <div class="card" style="padding:24px;margin-bottom:24px;">
+          <label style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+            <input type="checkbox" name="maintenance_mode" {% if settings.maintenance_mode %}checked{% endif %} style="width:18px;height:18px;accent-color:#c0392b;">
+            <div>
+              <div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">Maintenance Mode</div>
+              <div style="font-size:.78rem;color:#94a3b8;margin-top:2px;">When enabled, users see a maintenance page (admin still has access).</div>
+            </div>
+          </label>
+        </div>
+        <button type="submit" class="btn-red" style="padding:13px 36px;border-radius:9px;font-size:.9rem;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;">💾 Save Settings</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

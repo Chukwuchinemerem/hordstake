@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Withdraw – Hordstake{% endblock %}
+{% block body %}
+<div class="dash-layout">
+  {% include 'dashboard/sidebar.html' %}
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div><h1 style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:#0b1f3a;">Withdraw Funds</h1><p style="font-size:.78rem;color:#94a3b8;margin-top:2px;">Request a withdrawal to your crypto wallet</p></div>
+      <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:9px;padding:8px 16px;font-size:.85rem;font-weight:700;color:#15803d;">💰 Balance: ${{ profile.balance|floatformat:2 }}</div>
+    </div>
+    <div style="padding:28px;max-width:620px;">
+      {% if pending_count > 0 %}
+      <div style="background:#fefce8;border:1.5px solid #fef08a;border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:.84rem;color:#a16207;">⏳ You have <strong>{{ pending_count }}</strong> pending withdrawal(s) being processed.</div>
+      {% endif %}
+      <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin-bottom:24px;font-size:.84rem;color:#1d4ed8;line-height:1.65;">ℹ️ Withdrawals are processed within <strong>24 hours</strong>. Minimum withdrawal: <strong>${{ settings.minimum_withdrawal }}</strong>. Ensure your wallet address is correct — transactions are irreversible.</div>
+      <div class="card" style="padding:28px;">
+        <form method="post" action="{% url 'withdraw_submit' %}">
+          {% csrf_token %}
+          <div style="margin-bottom:16px;">
+            <label class="inp-label">Select Coin</label>
+            <select name="coin" class="inp" required>
+              <option value="">-- Select cryptocurrency --</option>
+              <option value="BTC">Bitcoin (BTC)</option>
+              <option value="ETH">Ethereum (ETH)</option>
+              <option value="TON">Toncoin (TON)</option>
+              <option value="USDT_TRC20">USDT TRC20</option>
+            </select>
+          </div>
+          <div style="margin-bottom:16px;">
+            <label class="inp-label">Your Wallet Address</label>
+            <input type="text" name="wallet_address" class="inp" placeholder="Enter your wallet address" required>
+          </div>
+          <div style="margin-bottom:24px;">
+            <label class="inp-label">Amount (USD)</label>
+            <input type="number" name="amount" class="inp" placeholder="Enter amount" min="{{ settings.minimum_withdrawal }}" max="{{ profile.balance }}" step="0.01" required>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;">
+              <span style="font-size:.74rem;color:#94a3b8;">Min: ${{ settings.minimum_withdrawal }}</span>
+              <span style="font-size:.74rem;color:#94a3b8;">Available: ${{ profile.balance|floatformat:2 }}</span>
+            </div>
+          </div>
+          {% if profile.balance < settings.minimum_withdrawal %}
+          <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:9px;padding:12px 14px;margin-bottom:18px;font-size:.83rem;color:#b91c1c;">⚠️ Insufficient balance. Minimum withdrawal is ${{ settings.minimum_withdrawal }}.</div>
+          <button type="submit" disabled style="width:100%;padding:13px;border-radius:9px;background:#e2e8f0;color:#94a3b8;font-size:.88rem;font-weight:700;border:none;cursor:not-allowed;text-transform:uppercase;letter-spacing:.06em;">INSUFFICIENT BALANCE</button>
+          {% else %}
+          <button type="submit" class="btn-red" style="width:100%;justify-content:center;padding:13px;border-radius:9px;font-size:.88rem;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;">SUBMIT WITHDRAWAL →</button>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

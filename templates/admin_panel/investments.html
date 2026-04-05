@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Investments – Admin – Hordstake{% endblock %}
+{% block body %}
+<div class="admin-layout">
+  {% include 'admin_panel/sidebar.html' %}
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div><h1 style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:#0b1f3a;">All Investments</h1><p style="font-size:.76rem;color:#94a3b8;margin-top:2px;">{{ investments.count }} total investment records</p></div>
+    </div>
+    <div style="padding:24px;">
+      <div class="card" style="overflow:hidden;">
+        <table class="tbl">
+          <thead><tr><th>User</th><th>Plan</th><th>Amount</th><th>Daily ROI</th><th>Earned</th><th>Progress</th><th>Status</th><th>End Date</th></tr></thead>
+          <tbody>
+            {% for inv in investments %}
+            <tr>
+              <td><a href="{% url 'admin_user_detail' inv.user.id %}" style="font-weight:700;color:#0b1f3a;text-decoration:none;font-size:.85rem;">{{ inv.user.username }}</a></td>
+              <td style="font-size:.83rem;font-weight:600;color:#334155;">{{ inv.plan.name }}</td>
+              <td style="font-weight:800;color:#0b1f3a;">${{ inv.amount|floatformat:2 }}</td>
+              <td style="color:#c0392b;font-weight:700;">{{ inv.daily_roi }}%</td>
+              <td style="color:#16a34a;font-weight:700;">+${{ inv.earned_so_far|floatformat:2 }}</td>
+              <td style="min-width:80px;">
+                <div class="progress-bar" style="width:80px;"><div class="progress-fill" style="width:{{ inv.progress_percent }}%;"></div></div>
+                <div style="font-size:.7rem;color:#94a3b8;margin-top:3px;">{{ inv.progress_percent }}%</div>
+              </td>
+              <td><span class="badge {% if inv.status == 'active' %}badge-green{% elif inv.status == 'completed' %}badge-blue{% else %}badge-gray{% endif %}" style="font-size:.65rem;">{{ inv.status|title }}</span></td>
+              <td style="font-size:.8rem;color:#94a3b8;">{{ inv.end_date|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8;">No investments yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

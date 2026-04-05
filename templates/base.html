@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{% block title %}Hordstake – AI-Powered Staking Platform{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#ffffff;color:#1a2535;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#f1f5f9;}
+::-webkit-scrollbar-thumb{background:#c0392b;border-radius:3px;}
+:root{
+  --red:#c0392b;--redl:#e74c3c;--redd:#922b21;
+  --navy:#0b1f3a;--navym:#102c52;--navyl:#1a3a6e;
+  --gold:#c9a84c;--goldl:#e8c96a;
+  --white:#fff;--gray:#64748b;
+  --border:#e2e8f0;--bg:#f8fafc;
+}
+.font-head{font-family:'Montserrat',sans-serif;}
+/* Buttons */
+.btn-red{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;font-weight:700;transition:all .25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-red:hover{background:linear-gradient(135deg,#922b21,#c0392b);transform:translateY(-2px);box-shadow:0 8px 24px rgba(192,57,43,.35);}
+.btn-navy{background:linear-gradient(135deg,#0b1f3a,#1a3a6e);color:#fff;font-weight:700;transition:all .25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-navy:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,31,58,.35);}
+.btn-outline{background:transparent;color:#0b1f3a;border:2px solid #e2e8f0;font-weight:700;transition:all .25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline:hover{border-color:#c0392b;color:#c0392b;}
+.btn-outline-w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);font-weight:700;transition:all .25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline-w:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7);}
+/* Nav */
+.nav-lnk{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#334155;transition:color .2s;position:relative;padding-bottom:3px;}
+.nav-lnk::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#c0392b;transform:scaleX(0);transition:transform .2s;}
+.nav-lnk:hover,.nav-lnk.active{color:#c0392b;}
+.nav-lnk:hover::after,.nav-lnk.active::after{transform:scaleX(1);}
+/* Dashboard sidebar */
+.sb-lnk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-size:.85rem;font-weight:600;color:#475569;transition:all .2s;text-decoration:none;}
+.sb-lnk:hover,.sb-lnk.active{background:#fef2f2;color:#c0392b;}
+.sb-lnk.active{border-left:3px solid #c0392b;padding-left:11px;font-weight:700;}
+/* Admin sidebar */
+.asb-lnk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.55);transition:all .2s;text-decoration:none;}
+.asb-lnk:hover,.asb-lnk.active{background:rgba(192,57,43,.25);color:#fff;}
+.asb-lnk.active{border-left:3px solid #e74c3c;padding-left:11px;}
+/* Cards */
+.card{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.card-hover{transition:transform .25s,box-shadow .25s,border-color .25s;}
+.card-hover:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08);border-color:rgba(192,57,43,.3);}
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.04em;}
+.badge-green{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;}
+.badge-red{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;}
+.badge-yellow{background:#fefce8;color:#ca8a04;border:1px solid #fef08a;}
+.badge-blue{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;}
+.badge-gray{background:#f8fafc;color:#64748b;border:1px solid #e2e8f0;}
+.badge-navy{background:#eff6ff;color:#0b1f3a;border:1px solid #bfdbfe;}
+/* Inputs */
+.inp{width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:9px;font-size:.88rem;color:#1a2535;background:#fff;transition:border-color .2s,box-shadow .2s;outline:none;font-family:'Inter',sans-serif;}
+.inp:focus{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.1);}
+select.inp{cursor:pointer;}
+.inp-label{display:block;font-size:.73rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px;}
+/* Tables */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:#f8fafc;font-size:.7rem;font-weight:800;color:#64748b;letter-spacing:.1em;text-transform:uppercase;padding:11px 16px;text-align:left;border-bottom:1.5px solid #e2e8f0;}
+.tbl td{padding:13px 16px;border-bottom:1px solid #f1f5f9;font-size:.85rem;color:#334155;}
+.tbl tr:hover td{background:#fafafa;}
+.tbl tr:last-child td{border-bottom:none;}
+/* Ticker */
+.ticker-wrap{overflow:hidden;white-space:nowrap;}
+.ticker-track{display:inline-flex;animation:ticker 40s linear infinite;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+/* Reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+/* Section */
+.sec-label{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#c0392b;}
+.sec-title{font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;line-height:1.2;}
+/* Stat KPI */
+.kpi-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:22px 24px;transition:border-color .25s,box-shadow .25s;}
+.kpi-card:hover{border-color:rgba(192,57,43,.3);box-shadow:0 8px 30px rgba(0,0,0,.07);}
+/* Plan card */
+.plan-card{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:30px 26px;transition:all .3s;position:relative;overflow:hidden;}
+.plan-card:hover{border-color:#c0392b;box-shadow:0 20px 50px rgba(192,57,43,.1);transform:translateY(-6px);}
+.plan-card.featured{border-color:#c0392b;background:linear-gradient(170deg,#fff9f9,#fff);}
+.plan-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c0392b,#e74c3c);}
+/* Progress */
+.progress-bar{background:#f1f5f9;border-radius:100px;overflow:hidden;height:7px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#c0392b,#e74c3c);border-radius:100px;transition:width .8s ease;}
+/* Alerts */
+.alert-box{padding:12px 16px;border-radius:9px;font-size:.86rem;font-weight:600;}
+.alert-success{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;}
+.alert-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
+.alert-info{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+/* Layouts */
+.dash-layout{display:flex;min-height:100vh;}
+.dash-sidebar{width:248px;flex-shrink:0;background:#fff;border-right:1.5px solid #e2e8f0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.dash-main{flex:1;min-width:0;background:#f8fafc;}
+.dash-topbar{background:#fff;border-bottom:1.5px solid #e2e8f0;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.admin-layout{display:flex;min-height:100vh;}
+.admin-sidebar{width:248px;flex-shrink:0;background:#0b1f3a;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.admin-main{flex:1;min-width:0;background:#f1f5f9;}
+.admin-topbar{background:#fff;border-bottom:1.5px solid #e2e8f0;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+/* WhatsApp Float */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:9999;}
+.wa-btn{width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.45);transition:transform .25s,box-shadow .25s;text-decoration:none;position:relative;}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 12px 36px rgba(37,211,102,.55);}
+.wa-btn svg{width:30px;height:30px;fill:white;}
+.wa-ring{position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(37,211,102,.4);animation:wring 2.2s ease-out infinite;}
+.wa-online{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff;}
+.wa-tip{position:absolute;bottom:68px;right:0;background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 16px;width:210px;box-shadow:0 8px 32px rgba(0,0,0,.1);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .25s,transform .25s;}
+.wa-float:hover .wa-tip{opacity:1;pointer-events:all;transform:translateY(0);}
+.wa-tip::after{content:'';position:absolute;bottom:-6px;right:18px;width:10px;height:10px;background:#fff;border-right:1.5px solid #e2e8f0;border-bottom:1.5px solid #e2e8f0;transform:rotate(45deg);}
+@keyframes wring{0%{transform:scale(1);opacity:.7;}100%{transform:scale(1.7);opacity:0;}}
+/* Scroll top */
+#scroll-top{position:fixed;bottom:100px;right:28px;z-index:998;width:42px;height:42px;border-radius:10px;background:#0b1f3a;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;}
+#scroll-top.show{opacity:1;pointer-events:all;}
+#scroll-top:hover{transform:translateY(-3px);}
+/* Mobile responsive helpers */
+@media(max-width:768px){
+  .dash-sidebar{display:none;}
+  .admin-sidebar{display:none;}
+  .dash-layout{flex-direction:column;}
+}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+
+<!-- WhatsApp Widget -->
+<div class="wa-float">
+  <div class="wa-tip">
+    <p style="font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:800;color:#0b1f3a;margin-bottom:3px;">💬 Live Support</p>
+    <p style="font-size:.74rem;color:#64748b;">Chat with Hordstake support. Replies within minutes.</p>
+  </div>
+  <a href="https://wa.me/15794784529" target="_blank" rel="noopener" class="wa-btn" title="WhatsApp Support">
+    <div class="wa-ring"></div>
+    <div class="wa-online"></div>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- Scroll to Top -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Flash Messages -->
+{% if messages %}
+<div id="msg-wrap" style="position:fixed;top:76px;right:20px;z-index:9997;display:flex;flex-direction:column;gap:8px;max-width:360px;">
+  {% for m in messages %}
+  <div class="alert-box alert-msg {% if 'error' in m.tags %}alert-error{% elif 'success' in m.tags %}alert-success{% else %}alert-info{% endif %}" style="display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,.1);">
+    {% if 'error' in m.tags %}⚠️{% elif 'success' in m.tags %}✅{% else %}ℹ️{% endif %} {{ m }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<script>
+// Scroll-to-top
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('scroll-top');
+  if(btn) btn.classList.toggle('show', window.scrollY>400);
+});
+// Auto-dismiss messages
+setTimeout(()=>{
+  document.querySelectorAll('.alert-msg').forEach(el=>{
+    el.style.transition='opacity .5s,transform .4s';
+    el.style.opacity='0';el.style.transform='translateX(20px)';
+    setTimeout(()=>el.remove(),500);
+  });
+},4500);
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

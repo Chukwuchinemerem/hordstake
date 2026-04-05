@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load wallet_extras %}
+{% block title %}Deposit Funds – Hordstake{% endblock %}
+{% block body %}
+<div class="dash-layout">
+  {% include 'dashboard/sidebar.html' %}
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div><h1 style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:#0b1f3a;">Deposit Funds</h1><p style="font-size:.78rem;color:#94a3b8;margin-top:2px;">Add crypto to your account balance</p></div>
+    </div>
+    <div style="padding:28px;max-width:720px;">
+      <!-- Info banner -->
+      <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;gap:12px;align-items:flex-start;">
+        <span style="font-size:1.1rem;flex-shrink:0;">ℹ️</span>
+        <div style="font-size:.85rem;color:#1d4ed8;line-height:1.65;">Send your crypto to the wallet address below, then fill in the form with your transaction hash. Deposits are confirmed within <strong>24 hours</strong> after admin review. Minimum deposit: <strong>${{ settings.minimum_deposit }}</strong>.</div>
+      </div>
+
+      <form method="post" action="{% url 'deposit_submit' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="card" style="padding:28px;margin-bottom:20px;">
+          <h3 style="font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:800;color:#0b1f3a;margin-bottom:20px;">1. Select Coin & Enter Amount</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div>
+              <label class="inp-label">Select Coin</label>
+              <select name="coin" class="inp" id="coin-select" onchange="updateWallet(this.value)">
+                <option value="">-- Choose Coin --</option>
+                {% for wallet in wallets %}
+                <option value="{{ wallet.coin }}">{{ wallet.get_coin_display }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label class="inp-label">Amount (USD)</label>
+              <input type="number" name="amount" class="inp" placeholder="e.g. 500" min="{{ settings.minimum_deposit }}" step="0.01" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wallet addresses - shown dynamically -->
+        {% for wallet in wallets %}
+        <div class="card wallet-info" id="wallet-{{ wallet.coin }}" style="padding:24px;margin-bottom:20px;display:none;border-left:4px solid #c0392b;">
+          <h3 style="font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:800;color:#0b1f3a;margin-bottom:4px;">2. Send {{ wallet.get_coin_display }}</h3>
+          <p style="font-size:.8rem;color:#94a3b8;margin-bottom:16px;">Send ONLY {{ wallet.coin|split_coin }} to this address{% if wallet.network %} on {{ wallet.network }} network{% endif %}.</p>
+          <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:9px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+            <span style="font-size:.82rem;color:#334155;word-break:break-all;font-family:monospace;">{{ wallet.address }}</span>
+            <button type="button" onclick="navigator.clipboard.writeText('{{ wallet.address }}');this.textContent='✅';setTimeout(()=>this.textContent='📋',2000)" style="flex-shrink:0;padding:6px 12px;border-radius:7px;border:1.5px solid #e2e8f0;background:#fff;font-size:.78rem;font-weight:700;cursor:pointer;">📋</button>
+          </div>
+          {% if wallet.network %}<div style="display:inline-flex;align-items:center;gap:6px;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:4px 12px;font-size:.76rem;font-weight:700;color:#c0392b;">⚠️ Network: {{ wallet.network }}</div>{% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="card" style="padding:28px;">
+          <h3 style="font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:800;color:#0b1f3a;margin-bottom:20px;">3. Confirm Your Transaction</h3>
+          <div style="margin-bottom:16px;">
+            <label class="inp-label">Transaction Hash (TxID)</label>
+            <input type="text" name="txn_hash" class="inp" placeholder="Paste your blockchain transaction hash here">
+          </div>
+          <div style="margin-bottom:24px;">
+            <label class="inp-label">Proof of Payment (Screenshot) <span style="color:#94a3b8;font-weight:500;">optional but recommended</span></label>
+            <input type="file" name="proof_image" class="inp" accept="image/*" style="padding:8px 14px;">
+          </div>
+          <button type="submit" class="btn-red" style="padding:13px 32px;border-radius:9px;font-size:.88rem;border:none;cursor:pointer;letter-spacing:.06em;">SUBMIT DEPOSIT →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+function updateWallet(coin){
+  document.querySelectorAll('.wallet-info').forEach(el=>el.style.display='none');
+  if(coin) document.getElementById('wallet-'+coin)?.style.setProperty('display','block');
+}
+</script>
+{% endblock %}

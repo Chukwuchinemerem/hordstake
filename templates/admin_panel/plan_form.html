@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}{% if plan %}Edit{% else %}Create{% endif %} Plan – Admin – Hordstake{% endblock %}
+{% block body %}
+<div class="admin-layout">
+  {% include 'admin_panel/sidebar.html' %}
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="{% url 'admin_plans' %}" style="font-size:.82rem;color:#64748b;text-decoration:none;">← Plans</a>
+        <div style="height:14px;width:1px;background:#e2e8f0;"></div>
+        <h1 style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:#0b1f3a;">{% if plan %}Edit: {{ plan.name }}{% else %}Create New Plan{% endif %}</h1>
+      </div>
+    </div>
+    <div style="padding:24px;max-width:720px;">
+      <div class="card" style="padding:32px;">
+        <form method="post">
+          {% csrf_token %}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div>
+              <label class="inp-label">Plan Name *</label>
+              <input type="text" name="name" class="inp" placeholder="e.g. Bronze Plan" value="{{ plan.name|default:'' }}" required>
+            </div>
+            <div>
+              <label class="inp-label">Slug (URL) *</label>
+              <input type="text" name="slug" class="inp" placeholder="e.g. bronze-plan" value="{{ plan.slug|default:'' }}" required>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div>
+              <label class="inp-label">Icon (emoji)</label>
+              <input type="text" name="icon" class="inp" placeholder="🥉" value="{{ plan.icon|default:'💰' }}">
+            </div>
+            <div>
+              <label class="inp-label">Display Order</label>
+              <input type="number" name="order" class="inp" placeholder="0" value="{{ plan.order|default:'0' }}" min="0">
+            </div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <label class="inp-label">Description</label>
+            <textarea name="description" class="inp" rows="3" placeholder="Short plan description for users…" style="resize:vertical;">{{ plan.description|default:'' }}</textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div>
+              <label class="inp-label">Daily ROI (%) *</label>
+              <input type="number" name="daily_roi" class="inp" placeholder="e.g. 5" value="{{ plan.daily_roi|default:'' }}" min="0.01" step="0.01" required>
+            </div>
+            <div>
+              <label class="inp-label">Duration (days) *</label>
+              <input type="number" name="duration_days" class="inp" placeholder="e.g. 7" value="{{ plan.duration_days|default:'' }}" min="1" required>
+            </div>
+            <div>
+              <label class="inp-label">Color Tag</label>
+              <input type="text" name="color" class="inp" placeholder="gold/red/blue" value="{{ plan.color|default:'red' }}">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div>
+              <label class="inp-label">Minimum Deposit (USD) *</label>
+              <input type="number" name="min_amount" class="inp" placeholder="e.g. 100" value="{{ plan.min_amount|default:'' }}" min="1" step="0.01" required>
+            </div>
+            <div>
+              <label class="inp-label">Maximum Deposit (USD) *</label>
+              <input type="number" name="max_amount" class="inp" placeholder="e.g. 999" value="{{ plan.max_amount|default:'' }}" min="1" step="0.01" required>
+            </div>
+          </div>
+          <div style="display:flex;gap:24px;margin-bottom:28px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" name="is_active" {% if plan.is_active or not plan %}checked{% endif %} style="width:16px;height:16px;accent-color:#c0392b;">
+              <span style="font-size:.85rem;font-weight:600;color:#334155;">Active (visible to users)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" name="is_featured" {% if plan.is_featured %}checked{% endif %} style="width:16px;height:16px;accent-color:#c0392b;">
+              <span style="font-size:.85rem;font-weight:600;color:#334155;">Featured (show "Popular" badge)</span>
+            </label>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button type="submit" class="btn-red" style="padding:12px 32px;border-radius:9px;font-size:.88rem;border:none;cursor:pointer;">{% if plan %}Save Changes{% else %}Create Plan{% endif %}</button>
+            <a href="{% url 'admin_plans' %}" class="btn-outline" style="padding:12px 24px;border-radius:9px;font-size:.88rem;text-decoration:none;">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

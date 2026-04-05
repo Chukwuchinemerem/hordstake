@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Investment Plans – Hordstake{% endblock %}
+{% block body %}
+{% include 'core/navbar.html' %}
+<div style="padding-top:68px;">
+  <div style="background:linear-gradient(135deg,#0b1f3a,#1a3a6e);padding:72px 24px;text-align:center;">
+    <div style="font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(192,57,43,.8);margin-bottom:12px;">Investment Plans</div>
+    <h1 style="font-family:'Montserrat',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;color:#fff;margin-bottom:14px;">Choose Your <span style="color:#c9a84c;">Growth Plan</span></h1>
+    <p style="font-size:.95rem;color:rgba(255,255,255,.6);max-width:520px;margin:0 auto;">Flexible staking plans for every investor level. Start small, grow big.</p>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:72px 24px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;">
+      {% for plan in plans %}
+      <div class="plan-card card-hover reveal {% if plan.is_featured %}featured{% endif %}" style="transition-delay:{{ forloop.counter0 }}00ms;">
+        {% if plan.is_featured %}<div style="position:absolute;top:16px;right:16px;background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;font-size:.64rem;font-weight:800;letter-spacing:.1em;padding:4px 12px;border-radius:100px;text-transform:uppercase;">POPULAR</div>{% endif %}
+        <div style="font-size:2rem;margin-bottom:12px;">{{ plan.icon }}</div>
+        <div style="font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c0392b;margin-bottom:6px;">{{ plan.name }}</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2.6rem;font-weight:900;color:#0b1f3a;line-height:1;">{{ plan.daily_roi }}%</div>
+        <div style="font-size:.8rem;color:#94a3b8;margin-bottom:22px;font-weight:600;">Daily Return · {{ plan.duration_days }} Days</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;border-top:1.5px solid #f1f5f9;padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Min. Deposit</span><span style="font-weight:700;color:#0b1f3a;">${{ plan.min_amount }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Max. Deposit</span><span style="font-weight:700;color:#0b1f3a;">${{ plan.max_amount }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Duration</span><span style="font-weight:700;color:#0b1f3a;">{{ plan.duration_days }} Days</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Total ROI</span><span style="font-weight:800;color:#16a34a;">{{ plan.total_roi }}%</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Withdrawal</span><span style="font-weight:700;color:#0b1f3a;">Instant</span></div>
+        </div>
+        <a href="{% url 'register' %}" class="btn-red" style="padding:12px;border-radius:9px;font-size:.83rem;text-decoration:none;justify-content:center;width:100%;text-transform:uppercase;letter-spacing:.06em;">Get Started</a>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:#94a3b8;">No plans available yet. Check back soon.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% include 'core/footer.html' %}
+{% endblock %}

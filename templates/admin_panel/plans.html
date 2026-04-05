@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Plans – Admin – Hordstake{% endblock %}
+{% block body %}
+<div class="admin-layout">
+  {% include 'admin_panel/sidebar.html' %}
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div><h1 style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:#0b1f3a;">Investment Plans</h1><p style="font-size:.76rem;color:#94a3b8;margin-top:2px;">Manage staking plans shown to users</p></div>
+      <a href="{% url 'admin_plan_create' %}" class="btn-red" style="padding:9px 20px;border-radius:8px;font-size:.82rem;text-decoration:none;">+ New Plan</a>
+    </div>
+    <div style="padding:24px;">
+      <div class="card" style="overflow:hidden;">
+        <table class="tbl">
+          <thead><tr><th>Icon</th><th>Name</th><th>Daily ROI</th><th>Duration</th><th>Min – Max</th><th>Total ROI</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for plan in plans %}
+            <tr>
+              <td style="font-size:1.4rem;">{{ plan.icon }}</td>
+              <td>
+                <div style="font-weight:700;color:#0b1f3a;font-size:.88rem;">{{ plan.name }}</div>
+                {% if plan.is_featured %}<span class="badge badge-red" style="font-size:.6rem;">Featured</span>{% endif %}
+              </td>
+              <td style="font-weight:800;color:#c0392b;">{{ plan.daily_roi }}%</td>
+              <td style="font-size:.83rem;color:#334155;">{{ plan.duration_days }} days</td>
+              <td style="font-size:.83rem;color:#334155;">${{ plan.min_amount }} – ${{ plan.max_amount }}</td>
+              <td style="font-weight:700;color:#16a34a;">{{ plan.total_roi }}%</td>
+              <td>
+                <span class="badge {% if plan.is_active %}badge-green{% else %}badge-gray{% endif %}" style="font-size:.65rem;">
+                  {% if plan.is_active %}Active{% else %}Inactive{% endif %}
+                </span>
+              </td>
+              <td style="font-size:.83rem;color:#64748b;">{{ plan.order }}</td>
+              <td>
+                <div style="display:flex;gap:5px;">
+                  <a href="{% url 'admin_plan_edit' plan.id %}" style="padding:5px 10px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:.72rem;font-weight:700;text-decoration:none;">Edit</a>
+                  <form method="post" action="{% url 'admin_plan_delete' plan.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="padding:5px 10px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:#c0392b;font-size:.72rem;font-weight:700;cursor:pointer;" onclick="return confirm('Deactivate this plan?')">{% if plan.is_active %}Deactivate{% else %}Deactivated{% endif %}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="9" style="text-align:center;padding:40px;color:#94a3b8;">No plans. <a href="{% url 'admin_plan_create' %}" style="color:#c0392b;">Create one →</a></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+<div class="dash-sidebar" id="dash-sidebar">
+  <!-- Logo -->
+  <div style="padding:20px 20px 16px;border-bottom:1.5px solid #f1f5f9;">
+    <a href="{% url 'home' %}" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
+      <div style="width:30px;height:30px;background:linear-gradient(135deg,#c0392b,#e74c3c);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <span style="font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:900;color:#0b1f3a;">HORD<span style="color:#c0392b;">STAKE</span></span>
+    </a>
+  </div>
+  <!-- User mini -->
+  <div style="padding:16px 20px;border-bottom:1.5px solid #f1f5f9;display:flex;align-items:center;gap:12px;">
+    <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#fef2f2,#fecaca);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:800;color:#c0392b;flex-shrink:0;">
+      {{ user.username|first|upper }}
+    </div>
+    <div style="min-width:0;">
+      <div style="font-size:.85rem;font-weight:700;color:#0b1f3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ user.username }}</div>
+      <div style="font-size:.73rem;color:#94a3b8;">Investor Account</div>
+    </div>
+  </div>
+  <!-- Nav -->
+  <div style="padding:14px 12px;">
+    <div style="font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#cbd5e1;padding:0 8px;margin-bottom:8px;">Main Menu</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;">
+      <a href="{% url 'dashboard' %}" class="sb-lnk {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </a>
+      <a href="{% url 'deposit' %}" class="sb-lnk {% if request.resolver_match.url_name == 'deposit' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 7l-5-5-5 5"/></svg>
+        Deposit Funds
+      </a>
+      <a href="{% url 'invest' %}" class="sb-lnk {% if request.resolver_match.url_name == 'invest' or request.resolver_match.url_name == 'invest_plan' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Invest / Stake
+      </a>
+      <a href="{% url 'withdraw' %}" class="sb-lnk {% if request.resolver_match.url_name == 'withdraw' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22V2M7 17l5 5 5-5"/></svg>
+        Withdraw
+      </a>
+      <a href="{% url 'transactions' %}" class="sb-lnk {% if request.resolver_match.url_name == 'transactions' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Transactions
+      </a>
+      <a href="{% url 'referrals' %}" class="sb-lnk {% if request.resolver_match.url_name == 'referrals' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M19 11l2 2 4-4"/></svg>
+        Referrals
+      </a>
+    </nav>
+    <div style="font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#cbd5e1;padding:0 8px;margin:18px 0 8px;">Account</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;">
+      <a href="{% url 'notifications' %}" class="sb-lnk {% if request.resolver_match.url_name == 'notifications' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Notifications
+        {% if unread_notifications > 0 %}<span style="margin-left:auto;background:#c0392b;color:#fff;font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:100px;">{{ unread_notifications }}</span>{% endif %}
+      </a>
+      <a href="{% url 'profile' %}" class="sb-lnk {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        My Profile
+      </a>
+      <a href="{% url 'logout' %}" class="sb-lnk" style="color:#ef4444 !important;" onmouseover="this.style.background='#fef2f2'" onmouseout="this.style.background='transparent'">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Logout
+      </a>
+    </nav>
+    {% if user.is_staff %}
+    <div style="margin-top:20px;padding:0 4px;">
+      <a href="{% url 'admin_dashboard' %}" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;background:#0b1f3a;color:#fff;font-size:.83rem;font-weight:700;text-decoration:none;">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        Admin Panel
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>

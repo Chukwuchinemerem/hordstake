@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+{% block title %}Hordstake – AI-Powered Staking & Investment Platform{% endblock %}
+{% block body %}
+{% include 'core/navbar.html' %}
+
+<!-- ══ HERO ══ -->
+<section style="padding-top:68px;min-height:100vh;display:flex;align-items:center;background:#fff;position:relative;overflow:hidden;">
+  <!-- Subtle geometric bg -->
+  <div style="position:absolute;top:0;right:0;width:55%;height:100%;background:linear-gradient(135deg,#fef2f2 0%,#fff5f5 40%,#fffafa 100%);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);z-index:0;"></div>
+  <div style="position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(192,57,43,.06),transparent 70%);"></div>
+  <div style="position:absolute;bottom:-60px;right:200px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(11,31,58,.04),transparent 70%);"></div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:60px 24px;width:100%;position:relative;z-index:1;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <!-- Left -->
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#fef2f2;border:1px solid #fecaca;border-radius:100px;padding:6px 16px;margin-bottom:24px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#c0392b;animation:pulse 1.8s ease-in-out infinite;display:inline-block;"></span>
+          <span style="font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c0392b;">AI-POWERED STAKING</span>
+        </div>
+        <h1 style="font-family:'Montserrat',sans-serif;font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:900;color:#0b1f3a;line-height:1.08;margin-bottom:20px;">
+          {{ site_settings.hero_title|upper|default:"STAKE SMARTER WITH INTELLIGENCE" }}
+        </h1>
+        <p style="font-size:1.05rem;color:#64748b;line-height:1.8;margin-bottom:32px;max-width:480px;">{{ site_settings.hero_subtitle }}</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;">
+          <a href="{% url 'register' %}" class="btn-red" style="padding:13px 32px;border-radius:9px;font-size:.88rem;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;">OPEN ACCOUNT</a>
+          <a href="{% url 'plans' %}" class="btn-outline" style="padding:13px 28px;border-radius:9px;font-size:.88rem;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;">VIEW PLANS</a>
+        </div>
+        <!-- Trust strip -->
+        <div style="display:flex;gap:0;padding-top:32px;border-top:1.5px solid #f1f5f9;">
+          <div style="padding-right:28px;border-right:1.5px solid #f1f5f9;">
+            <div style="font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:900;color:#0b1f3a;">{{ total_users|default:"1,800" }}+</div>
+            <div style="font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;">Active Investors</div>
+          </div>
+          <div style="padding:0 28px;border-right:1.5px solid #f1f5f9;">
+            <div style="font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:900;color:#0b1f3a;">${{ total_paid|default:"2.4M" }}+</div>
+            <div style="font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;">Total Paid Out</div>
+          </div>
+          <div style="padding-left:28px;">
+            <div style="font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:900;color:#0b1f3a;">99.8%</div>
+            <div style="font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;">Uptime</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right – Live portfolio card -->
+      <div style="position:relative;">
+        <div class="card" style="padding:28px;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.08);border:1.5px solid #f1f5f9;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c0392b,#e74c3c,#c9a84c);"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <span style="font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#64748b;">LIVE PORTFOLIO</span>
+            <span class="badge badge-green" style="animation:pulse 2s infinite;">● ACTIVE</span>
+          </div>
+          <!-- Chart bars -->
+          <div style="display:flex;align-items:flex-end;gap:6px;height:80px;margin-bottom:20px;padding:0 4px;">
+            <div style="flex:1;border-radius:4px 4px 0 0;height:35%;background:linear-gradient(180deg,#fecaca,#fee2e2);"></div>
+            <div style="flex:1;border-radius:4px 4px 0 0;height:55%;background:linear-gradient(180deg,#fca5a5,#fecaca);"></div>
+            <div style="flex:1;border-radius:4px 4px 0 0;height:45%;background:linear-gradient(180deg,#fca5a5,#fecaca);"></div>
+            <div style="flex:1;border-radius:4px 4px 0 0;height:70%;background:linear-gradient(180deg,#f87171,#fca5a5);"></div>
+            <div style="flex:1;border-radius:4px 4px 0 0;height:60%;background:linear-gradient(180deg,#f87171,#fca5a5);"></div>
+            <div style="flex:1;border-radius:4px 4px 0 0;height:85%;background:linear-gradient(180deg,#ef4444,#f87171);"></div>
+            <div style="flex:1;border-radius:4px 4px 0 0;height:75%;background:linear-gradient(180deg,#ef4444,#f87171);"></div>
+            <div style="flex:1;border-radius:4px 4px 0 0;height:100%;background:linear-gradient(180deg,#c0392b,#e74c3c);"></div>
+          </div>
+          <!-- Coin rows -->
+          <div style="display:flex;flex-direction:column;gap:0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f8fafc;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#fff7ed;display:flex;align-items:center;justify-content:center;font-size:1rem;">₿</div>
+                <div><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">Bitcoin</div><div style="font-size:.74rem;color:#94a3b8;">BTC</div></div>
+              </div>
+              <div style="text-align:right;"><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">$43,200</div><div style="font-size:.74rem;color:#16a34a;font-weight:700;">+4.2%</div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f8fafc;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:1rem;">Ξ</div>
+                <div><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">Ethereum</div><div style="font-size:.74rem;color:#94a3b8;">ETH</div></div>
+              </div>
+              <div style="text-align:right;"><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">$2,960</div><div style="font-size:.74rem;color:#16a34a;font-weight:700;">+2.8%</div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f8fafc;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#16a34a;">TON</div>
+                <div><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">Toncoin</div><div style="font-size:.74rem;color:#94a3b8;">TON</div></div>
+              </div>
+              <div style="text-align:right;"><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">$6.80</div><div style="font-size:.74rem;color:#16a34a;font-weight:700;">+5.1%</div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#16a34a;">₮</div>
+                <div><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">USDT TRC20</div><div style="font-size:.74rem;color:#94a3b8;">USDT</div></div>
+              </div>
+              <div style="text-align:right;"><div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">$1.00</div><div style="font-size:.74rem;color:#16a34a;font-weight:700;">Stable</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Float badge -->
+        <div style="position:absolute;top:-16px;right:-10px;background:linear-gradient(135deg,#0b1f3a,#1a3a6e);color:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 8px 28px rgba(11,31,58,.25);">
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#c9a84c;">25%</div>
+          <div style="font-size:.68rem;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.08em;">MAX DAILY ROI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+  @media(max-width:900px){section:first-of-type>div>div{grid-template-columns:1fr!important;gap:40px!important;}}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+  </style>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div style="background:#0b1f3a;padding:13px 0;overflow:hidden;">
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      {% for i in "12345"|make_list %}
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c0392b;">◆</span> Secure & Regulated
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c9a84c;">◆</span> Daily ROI Credited
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c0392b;">◆</span> AI Market Monitoring
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c9a84c;">◆</span> Fast Withdrawals
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c0392b;">◆</span> Referral Rewards
+      </span>
+      {% endfor %}
+      {% for i in "12345"|make_list %}
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c0392b;">◆</span> Secure & Regulated
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c9a84c;">◆</span> Daily ROI Credited
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c0392b;">◆</span> AI Market Monitoring
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c9a84c;">◆</span> Fast Withdrawals
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:0 32px;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;">
+        <span style="color:#c0392b;">◆</span> Referral Rewards
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ══ STATS ══ -->
+<section style="background:#f8fafc;padding:60px 0;border-bottom:1.5px solid #e2e8f0;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+      <div class="kpi-card reveal" style="text-align:center;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">🚀</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#0b1f3a;">{{ total_users|default:"1,800" }}+</div>
+        <div style="font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Active Investors</div>
+      </div>
+      <div class="kpi-card reveal" style="text-align:center;transition-delay:.1s;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">💰</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#0b1f3a;">${{ total_paid|default:"2.4M" }}+</div>
+        <div style="font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Total Paid Out</div>
+      </div>
+      <div class="kpi-card reveal" style="text-align:center;transition-delay:.2s;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">📈</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#0b1f3a;">25%</div>
+        <div style="font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Max Daily ROI</div>
+      </div>
+      <div class="kpi-card reveal" style="text-align:center;transition-delay:.3s;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">🛡️</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#0b1f3a;">99.8%</div>
+        <div style="font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Platform Uptime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INVESTMENT PLANS ══ -->
+<section style="background:#fff;padding:96px 0;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+    <div class="reveal" style="text-align:center;margin-bottom:60px;">
+      <div class="sec-label">Investment Plans</div>
+      <h2 class="sec-title" style="font-size:clamp(1.9rem,3.5vw,2.8rem);margin-top:10px;">Choose Your <span style="color:#c0392b;">Growth Plan</span></h2>
+      <div style="width:48px;height:3px;background:linear-gradient(90deg,#c0392b,#e74c3c);border-radius:2px;margin:16px auto 0;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;">
+      {% for plan in plans %}
+      <div class="plan-card card-hover reveal {% if plan.is_featured %}featured{% endif %}" style="transition-delay:{{ forloop.counter0 }}00ms;">
+        {% if plan.is_featured %}
+        <div style="position:absolute;top:18px;right:18px;background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.1em;padding:4px 12px;border-radius:100px;text-transform:uppercase;">POPULAR</div>
+        {% endif %}
+        <div style="font-size:2rem;margin-bottom:12px;">{{ plan.icon }}</div>
+        <div style="font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c0392b;margin-bottom:6px;">{{ plan.name }}</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2.6rem;font-weight:900;color:#0b1f3a;line-height:1;">{{ plan.daily_roi }}%</div>
+        <div style="font-size:.8rem;color:#94a3b8;margin-bottom:22px;font-weight:600;">Daily Return · {{ plan.duration_days }} Days</div>
+        <div style="border-top:1.5px solid #f1f5f9;padding-top:18px;display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Min. Deposit</span><span style="font-weight:700;color:#0b1f3a;">${{ plan.min_amount }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Max. Deposit</span><span style="font-weight:700;color:#0b1f3a;">${{ plan.max_amount }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Duration</span><span style="font-weight:700;color:#0b1f3a;">{{ plan.duration_days }} Days</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:#64748b;">Total ROI</span><span style="font-weight:800;color:#16a34a;">{{ plan.total_roi }}%</span></div>
+        </div>
+        <a href="{% url 'invest_plan' plan.id %}" class="btn-red" style="padding:12px;border-radius:9px;font-size:.83rem;text-decoration:none;justify-content:center;width:100%;letter-spacing:.06em;text-transform:uppercase;">Invest Now</a>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:#94a3b8;">No plans available yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section style="background:#f8fafc;padding:96px 0;border-top:1.5px solid #e2e8f0;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+    <div class="reveal" style="text-align:center;margin-bottom:60px;">
+      <div class="sec-label">Process</div>
+      <h2 class="sec-title" style="font-size:clamp(1.8rem,3.2vw,2.6rem);margin-top:10px;">How Hordstake <span style="color:#c0392b;">Works</span></h2>
+      <div style="width:48px;height:3px;background:linear-gradient(90deg,#c0392b,#e74c3c);border-radius:2px;margin:16px auto 0;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;">
+      <!-- connector line -->
+      <div style="position:absolute;top:28px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,#fecaca,#fca5a5,#f87171,#c0392b);z-index:0;"></div>
+      {% for step in "1234"|make_list %}
+      <div class="reveal" style="text-align:center;position:relative;z-index:1;transition-delay:{{ forloop.counter0 }}50ms;">
+        <div style="width:56px;height:56px;border-radius:16px;background:{% if forloop.counter == 1 %}#fef2f2{% elif forloop.counter == 2 %}#fff5f5{% elif forloop.counter == 3 %}#fef2f2{% else %}linear-gradient(135deg,#c0392b,#e74c3c){% endif %};border:{% if forloop.counter == 4 %}none{% else %}2px solid #fecaca{% endif %};display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:{% if forloop.counter == 4 %}#fff{% else %}#c0392b{% endif %};">{{ forloop.counter }}</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:800;color:#0b1f3a;margin-bottom:8px;">
+          {% if forloop.counter == 1 %}Create Account{% elif forloop.counter == 2 %}Make a Deposit{% elif forloop.counter == 3 %}Choose a Plan{% else %}Earn Daily ROI{% endif %}
+        </div>
+        <p style="font-size:.84rem;color:#64748b;line-height:1.65;">
+          {% if forloop.counter == 1 %}Register free in minutes with just your email
+          {% elif forloop.counter == 2 %}Fund your wallet with BTC, ETH, TON, or USDT
+          {% elif forloop.counter == 3 %}Select a staking plan that fits your goals
+          {% else %}Watch your returns credit automatically every day{% endif %}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section style="background:#fff;padding:96px 0;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <div class="reveal">
+        <div class="sec-label">Why Choose Us</div>
+        <h2 class="sec-title" style="font-size:clamp(1.8rem,3.2vw,2.6rem);margin:10px 0 20px;">A Platform Built for <span style="color:#c0392b;">Serious Investors</span></h2>
+        <p style="font-size:.95rem;color:#64748b;line-height:1.8;margin-bottom:32px;">Hordstake combines cutting-edge AI monitoring with institutional-grade security to deliver consistent, reliable returns — 24 hours a day, 7 days a week.</p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          {% for item in "1234"|make_list %}
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:36px;height:36px;border-radius:9px;background:#fef2f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700;color:#0b1f3a;font-size:.9rem;margin-bottom:3px;">
+                {% if forloop.counter == 1 %}AI-Powered Market Monitoring
+                {% elif forloop.counter == 2 %}Military-Grade Security
+                {% elif forloop.counter == 3 %}Instant Daily ROI Credits
+                {% else %}5% Referral Commission{% endif %}
+              </div>
+              <div style="font-size:.84rem;color:#64748b;line-height:1.6;">
+                {% if forloop.counter == 1 %}Our bots monitor markets 24/7, pausing investments during downturns automatically.
+                {% elif forloop.counter == 2 %}256-bit SSL, cold wallet storage, and multi-sig protection on all funds.
+                {% elif forloop.counter == 3 %}ROI is credited to your balance every day — track it live on your dashboard.
+                {% else %}Earn {{ site_settings.referral_bonus_percent }}% on every deposit from users you refer. Unlimited.{% endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.2s;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:16px;padding:24px;text-align:center;">
+            <div style="font-size:1.8rem;margin-bottom:10px;">🤖</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.9rem;margin-bottom:6px;">AI Bots</div>
+            <div style="font-size:.8rem;color:#64748b;">Real-time market defense</div>
+          </div>
+          <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:16px;padding:24px;text-align:center;">
+            <div style="font-size:1.8rem;margin-bottom:10px;">🔐</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.9rem;margin-bottom:6px;">Secure</div>
+            <div style="font-size:.8rem;color:#64748b;">Cold storage protection</div>
+          </div>
+          <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;padding:24px;text-align:center;">
+            <div style="font-size:1.8rem;margin-bottom:10px;">⚡</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.9rem;margin-bottom:6px;">Fast Payouts</div>
+            <div style="font-size:.8rem;color:#64748b;">Processed within 24hrs</div>
+          </div>
+          <div style="background:#fefce8;border:1.5px solid #fef08a;border-radius:16px;padding:24px;text-align:center;">
+            <div style="font-size:1.8rem;margin-bottom:10px;">💸</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.9rem;margin-bottom:6px;">Referrals</div>
+            <div style="font-size:.8rem;color:#64748b;">{{ site_settings.referral_bonus_percent }}% on each deposit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section style="background:linear-gradient(135deg,#0b1f3a 0%,#1a3a6e 60%,#102c52 100%);padding:96px 24px;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(192,57,43,.15),transparent 65%);"></div>
+  <div style="position:absolute;bottom:-80px;left:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.08),transparent 65%);"></div>
+  <div style="max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:1;" class="reveal">
+    <div style="font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(192,57,43,.8);margin-bottom:14px;">Start Today</div>
+    <h2 style="font-family:'Montserrat',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:18px;line-height:1.1;">Your Wealth Journey<br/>Begins <span style="color:#c9a84c;">Right Now.</span></h2>
+    <p style="font-size:1.02rem;color:rgba(255,255,255,.65);margin-bottom:40px;line-height:1.75;">Join {{ total_users|default:"1,800" }}+ investors already building passive income with Hordstake. Create your free account in under 2 minutes.</p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+      <a href="{% url 'register' %}" class="btn-red" style="padding:14px 40px;border-radius:9px;font-size:.9rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;">CREATE FREE ACCOUNT</a>
+      <a href="{% url 'plans' %}" class="btn-outline-w" style="padding:14px 32px;border-radius:9px;font-size:.9rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;">VIEW PLANS</a>
+    </div>
+    <div style="margin-top:24px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;">
+      <span style="font-size:.78rem;color:rgba(255,255,255,.4);">✓ No hidden fees</span>
+      <span style="font-size:.78rem;color:rgba(255,255,255,.4);">✓ Instant withdrawals</span>
+      <span style="font-size:.78rem;color:rgba(255,255,255,.4);">✓ Daily ROI credited</span>
+    </div>
+  </div>
+</section>
+
+{% include 'core/footer.html' %}
+{% endblock %}

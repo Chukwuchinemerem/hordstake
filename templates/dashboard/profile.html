@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}My Profile – Hordstake{% endblock %}
+{% block body %}
+<div class="dash-layout">
+  {% include 'dashboard/sidebar.html' %}
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div><h1 style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:#0b1f3a;">My Profile</h1><p style="font-size:.78rem;color:#94a3b8;margin-top:2px;">Update your account information</p></div>
+    </div>
+    <div style="padding:28px;max-width:680px;">
+      <div class="card" style="padding:28px;">
+        <!-- Avatar -->
+        <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;padding-bottom:24px;border-bottom:1.5px solid #f1f5f9;">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#fef2f2,#fecaca);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#c0392b;flex-shrink:0;">
+            {% if profile.avatar %}<img src="{{ profile.avatar.url }}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;">{% else %}{{ user.username|first|upper }}{% endif %}
+          </div>
+          <div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:#0b1f3a;">{{ user.username }}</div>
+            <div style="font-size:.83rem;color:#94a3b8;">{{ user.email }}</div>
+            <div style="margin-top:6px;"><span class="badge {% if profile.is_verified %}badge-green{% else %}badge-yellow{% endif %}">{% if profile.is_verified %}✓ Verified{% else %}⏳ Unverified{% endif %}</span></div>
+          </div>
+        </div>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div><label class="inp-label">First Name</label><input type="text" name="first_name" value="{{ user.first_name }}" class="inp" placeholder="First name"></div>
+            <div><label class="inp-label">Last Name</label><input type="text" name="last_name" value="{{ user.last_name }}" class="inp" placeholder="Last name"></div>
+          </div>
+          <div style="margin-bottom:16px;"><label class="inp-label">Email Address</label><input type="email" name="email" value="{{ user.email }}" class="inp" required></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div><label class="inp-label">Phone</label><input type="text" name="phone" value="{{ profile.phone }}" class="inp" placeholder="+1234567890"></div>
+            <div><label class="inp-label">Country</label><input type="text" name="country" value="{{ profile.country }}" class="inp" placeholder="Your country"></div>
+          </div>
+          <div style="margin-bottom:24px;"><label class="inp-label">Profile Picture</label><input type="file" name="avatar" class="inp" accept="image/*" style="padding:8px 14px;"></div>
+          <button type="submit" class="btn-red" style="padding:12px 32px;border-radius:9px;font-size:.88rem;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;">SAVE CHANGES</button>
+        </form>
+      </div>
+      <!-- Account stats -->
+      <div class="card" style="padding:24px;margin-top:20px;">
+        <div style="font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:800;color:#0b1f3a;margin-bottom:16px;">Account Statistics</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;">
+          <div style="background:#f8fafc;border-radius:10px;padding:16px;"><div style="font-family:'Montserrat',sans-serif;font-size:1.2rem;font-weight:900;color:#0b1f3a;">${{ profile.balance|floatformat:2 }}</div><div style="font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Balance</div></div>
+          <div style="background:#f8fafc;border-radius:10px;padding:16px;"><div style="font-family:'Montserrat',sans-serif;font-size:1.2rem;font-weight:900;color:#16a34a;">${{ profile.total_earned|floatformat:2 }}</div><div style="font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Earned</div></div>
+          <div style="background:#f8fafc;border-radius:10px;padding:16px;"><div style="font-family:'Montserrat',sans-serif;font-size:1.2rem;font-weight:900;color:#0b1f3a;">{{ profile.referral_code }}</div><div style="font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Ref Code</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

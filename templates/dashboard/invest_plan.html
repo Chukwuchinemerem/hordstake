@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Invest – {{ plan.name }} – Hordstake{% endblock %}
+{% block body %}
+<div class="dash-layout">
+  {% include 'dashboard/sidebar.html' %}
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="{% url 'invest' %}" style="color:#64748b;text-decoration:none;font-size:.82rem;">← Back to Plans</a>
+        <div style="height:16px;width:1px;background:#e2e8f0;"></div>
+        <h1 style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:#0b1f3a;">Invest in {{ plan.name }}</h1>
+      </div>
+    </div>
+    <div style="padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;">
+      <!-- Plan Details -->
+      <div class="plan-card {% if plan.is_featured %}featured{% endif %}">
+        <div style="font-size:2rem;margin-bottom:12px;">{{ plan.icon }}</div>
+        <div style="font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c0392b;margin-bottom:4px;">{{ plan.name }}</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2.6rem;font-weight:900;color:#0b1f3a;line-height:1;">{{ plan.daily_roi }}%</div>
+        <div style="font-size:.8rem;color:#94a3b8;margin-bottom:20px;">Daily Return</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:.86rem;"><span style="color:#64748b;">Min. Deposit</span><span style="font-weight:700;color:#0b1f3a;">${{ plan.min_amount }}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:.86rem;"><span style="color:#64748b;">Max. Deposit</span><span style="font-weight:700;color:#0b1f3a;">${{ plan.max_amount }}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:.86rem;"><span style="color:#64748b;">Duration</span><span style="font-weight:700;color:#0b1f3a;">{{ plan.duration_days }} Days</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:.86rem;"><span style="color:#64748b;">Total ROI</span><span style="font-weight:800;color:#16a34a;">{{ plan.total_roi }}%</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:.86rem;"><span style="color:#64748b;">Withdrawal</span><span style="font-weight:700;color:#0b1f3a;">Instant</span></div>
+        </div>
+      </div>
+      <!-- Investment Form -->
+      <div class="card" style="padding:28px;">
+        <h3 style="font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:800;color:#0b1f3a;margin-bottom:6px;">Confirm Your Investment</h3>
+        <p style="font-size:.82rem;color:#94a3b8;margin-bottom:20px;">Your available balance: <strong style="color:#16a34a;">${{ profile.balance|floatformat:2 }}</strong></p>
+        <form method="post">
+          {% csrf_token %}
+          <div style="margin-bottom:16px;">
+            <label class="inp-label">Amount to Invest (USD)</label>
+            <input type="number" name="amount" class="inp" id="invest-amount" placeholder="Enter amount" min="{{ plan.min_amount }}" max="{{ plan.max_amount }}" step="0.01" required oninput="calcReturn(this.value)">
+            <div style="display:flex;justify-content:space-between;margin-top:6px;">
+              <span style="font-size:.74rem;color:#94a3b8;">Min: ${{ plan.min_amount }}</span>
+              <span style="font-size:.74rem;color:#94a3b8;">Max: ${{ plan.max_amount }}</span>
+            </div>
+          </div>
+          <!-- Return Calculator -->
+          <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:20px;">
+            <div style="font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin-bottom:12px;">Return Calculator</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:.84rem;"><span style="color:#64748b;">Daily Earnings</span><span style="font-weight:700;color:#0b1f3a;" id="daily-earn">$0.00</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.84rem;"><span style="color:#64748b;">Total Earnings</span><span style="font-weight:700;color:#16a34a;" id="total-earn">$0.00</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.84rem;"><span style="color:#64748b;">Total Return</span><span style="font-weight:800;color:#0b1f3a;" id="total-return">$0.00</span></div>
+            </div>
+          </div>
+          <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:9px;padding:12px 14px;margin-bottom:20px;font-size:.82rem;color:#b91c1c;">
+            ⚠️ Once invested, funds are locked for <strong>{{ plan.duration_days }} days</strong>. ROI is credited daily to your balance.
+          </div>
+          <button type="submit" class="btn-red" style="width:100%;justify-content:center;padding:13px;border-radius:9px;font-size:.88rem;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;">ACTIVATE INVESTMENT →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const dailyRoi = {{ plan.daily_roi }};
+const duration = {{ plan.duration_days }};
+function calcReturn(amount){
+  amount = parseFloat(amount)||0;
+  const daily = amount * dailyRoi / 100;
+  const total = daily * duration;
+  document.getElementById('daily-earn').textContent = '$' + daily.toFixed(2);
+  document.getElementById('total-earn').textContent = '$' + total.toFixed(2);
+  document.getElementById('total-return').textContent = '$' + (amount + total).toFixed(2);
+}
+</script>
+{% endblock %}

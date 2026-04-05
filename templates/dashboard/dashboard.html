@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard – Hordstake{% endblock %}
+{% block body %}
+<div class="dash-layout">
+  {% include 'dashboard/sidebar.html' %}
+  <div class="dash-main">
+    <!-- Topbar -->
+    <div class="dash-topbar">
+      <div>
+        <h1 style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:#0b1f3a;">Dashboard Overview</h1>
+        <p style="font-size:.78rem;color:#94a3b8;margin-top:2px;">Welcome back, {{ user.username }} 👋</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="{% url 'deposit' %}" class="btn-red" style="padding:9px 20px;border-radius:8px;font-size:.82rem;text-decoration:none;">+ Deposit</a>
+        <a href="{% url 'notifications' %}" style="position:relative;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1.5px solid #e2e8f0;border-radius:9px;text-decoration:none;color:#64748b;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          {% if unread_notifications > 0 %}<span style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:#c0392b;color:#fff;border-radius:50%;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;">{{ unread_notifications }}</span>{% endif %}
+        </a>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div style="padding:28px;">
+
+      <!-- KPI Cards -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px;">
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Balance</span>
+            <div style="width:36px;height:36px;background:#fef2f2;border-radius:9px;display:flex;align-items:center;justify-content:center;">💰</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#0b1f3a;">${{ profile.balance|floatformat:2 }}</div>
+          <div style="font-size:.76rem;color:#94a3b8;margin-top:4px;">Available to invest</div>
+        </div>
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Total Earned</span>
+            <div style="width:36px;height:36px;background:#f0fdf4;border-radius:9px;display:flex;align-items:center;justify-content:center;">📈</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#16a34a;">${{ profile.total_earned|floatformat:2 }}</div>
+          <div style="font-size:.76rem;color:#94a3b8;margin-top:4px;">Lifetime earnings</div>
+        </div>
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Deposited</span>
+            <div style="width:36px;height:36px;background:#eff6ff;border-radius:9px;display:flex;align-items:center;justify-content:center;">🏦</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#0b1f3a;">${{ profile.total_deposited|floatformat:2 }}</div>
+          <div style="font-size:.76rem;color:#94a3b8;margin-top:4px;">Total deposited</div>
+        </div>
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Referral</span>
+            <div style="width:36px;height:36px;background:#fefce8;border-radius:9px;display:flex;align-items:center;justify-content:center;">🎁</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#0b1f3a;">${{ profile.referral_earnings|floatformat:2 }}</div>
+          <div style="font-size:.76rem;color:#94a3b8;margin-top:4px;">Referral commissions</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;">
+        <a href="{% url 'deposit' %}" style="card;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='#c0392b';this.style.boxShadow='0 4px 16px rgba(192,57,43,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
+          <div style="font-size:1.5rem;">⬆️</div><span style="font-size:.8rem;font-weight:700;color:#0b1f3a;">Deposit</span>
+        </a>
+        <a href="{% url 'invest' %}" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='#c0392b'" onmouseout="this.style.borderColor='#e2e8f0'">
+          <div style="font-size:1.5rem;">📊</div><span style="font-size:.8rem;font-weight:700;color:#0b1f3a;">Invest</span>
+        </a>
+        <a href="{% url 'withdraw' %}" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='#c0392b'" onmouseout="this.style.borderColor='#e2e8f0'">
+          <div style="font-size:1.5rem;">⬇️</div><span style="font-size:.8rem;font-weight:700;color:#0b1f3a;">Withdraw</span>
+        </a>
+        <a href="{% url 'referrals' %}" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='#c0392b'" onmouseout="this.style.borderColor='#e2e8f0'">
+          <div style="font-size:1.5rem;">🎁</div><span style="font-size:.8rem;font-weight:700;color:#0b1f3a;">Refer & Earn</span>
+        </a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+        <!-- Active Investments -->
+        <div class="card" style="padding:24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <h3 style="font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:800;color:#0b1f3a;">Active Investments</h3>
+            <a href="{% url 'invest' %}" style="font-size:.78rem;font-weight:700;color:#c0392b;text-decoration:none;">+ New Plan</a>
+          </div>
+          {% if active_investments %}
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            {% for inv in active_investments %}
+            <div style="background:#f8fafc;border:1.5px solid #f1f5f9;border-radius:12px;padding:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div>
+                  <div style="font-size:.88rem;font-weight:700;color:#0b1f3a;">{{ inv.plan.name }}</div>
+                  <div style="font-size:.74rem;color:#94a3b8;">{{ inv.plan.daily_roi }}% daily · {{ inv.days_remaining }} days left</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:.88rem;font-weight:800;color:#0b1f3a;">${{ inv.amount|floatformat:2 }}</div>
+                  <div style="font-size:.74rem;color:#16a34a;font-weight:700;">+${{ inv.earned_so_far|floatformat:2 }} earned</div>
+                </div>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:{{ inv.progress_percent }}%;"></div></div>
+              <div style="font-size:.72rem;color:#94a3b8;margin-top:6px;">{{ inv.progress_percent }}% complete</div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div style="text-align:center;padding:40px 20px;">
+            <div style="font-size:2.5rem;margin-bottom:12px;">📊</div>
+            <div style="font-size:.9rem;font-weight:600;color:#0b1f3a;margin-bottom:6px;">No active investments</div>
+            <p style="font-size:.82rem;color:#94a3b8;margin-bottom:16px;">Choose a plan and start earning daily ROI.</p>
+            <a href="{% url 'invest' %}" class="btn-red" style="padding:10px 24px;border-radius:8px;font-size:.82rem;text-decoration:none;">View Plans</a>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Sidebar panel -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Referral box -->
+          <div class="card" style="padding:22px;">
+            <h3 style="font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:800;color:#0b1f3a;margin-bottom:14px;">🎁 Referral Link</h3>
+            <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:9px;padding:10px 12px;font-size:.74rem;color:#64748b;word-break:break-all;margin-bottom:10px;">
+              {{ request.scheme }}://{{ request.get_host }}/register/?ref={{ profile.referral_code }}
+            </div>
+            <button onclick="navigator.clipboard.writeText('{{ request.scheme }}://{{ request.get_host }}/register/?ref={{ profile.referral_code }}');this.textContent='✅ Copied!';setTimeout(()=>this.textContent='📋 Copy Link',2000)" style="width:100%;padding:9px;border-radius:8px;border:1.5px solid #e2e8f0;background:#fff;font-size:.8rem;font-weight:700;cursor:pointer;color:#0b1f3a;transition:border-color .2s;" onmouseover="this.style.borderColor='#c0392b'" onmouseout="this.style.borderColor='#e2e8f0'">📋 Copy Link</button>
+            <div style="margin-top:10px;text-align:center;font-size:.76rem;color:#94a3b8;">Earn {{ site_settings.referral_bonus_percent }}% on each referral deposit</div>
+          </div>
+          <!-- Recent deposits -->
+          <div class="card" style="padding:22px;">
+            <h3 style="font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:800;color:#0b1f3a;margin-bottom:14px;">Recent Deposits</h3>
+            {% if recent_deposits %}
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              {% for dep in recent_deposits %}
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                  <div style="font-size:.82rem;font-weight:700;color:#0b1f3a;">${{ dep.amount|floatformat:2 }}</div>
+                  <div style="font-size:.72rem;color:#94a3b8;">{{ dep.coin }}</div>
+                </div>
+                <span class="badge {% if dep.status == 'confirmed' %}badge-green{% elif dep.status == 'rejected' %}badge-red{% else %}badge-yellow{% endif %}">{{ dep.status }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p style="font-size:.82rem;color:#94a3b8;text-align:center;padding:16px 0;">No deposits yet</p>
+            {% endif %}
+            <a href="{% url 'deposit' %}" style="display:block;text-align:center;margin-top:14px;font-size:.78rem;font-weight:700;color:#c0392b;text-decoration:none;">Make a deposit →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

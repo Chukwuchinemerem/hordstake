@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}About Us – Hordstake{% endblock %}
+{% block body %}
+{% include 'core/navbar.html' %}
+<div style="padding-top:68px;">
+  <!-- Hero -->
+  <div style="background:linear-gradient(135deg,#0b1f3a,#1a3a6e);padding:80px 24px;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px;"></div>
+    <div style="position:relative;z-index:1;max-width:700px;margin:0 auto;">
+      <div style="font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(192,57,43,.8);margin-bottom:12px;">About Hordstake</div>
+      <h1 style="font-family:'Montserrat',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:16px;">Built on <span style="color:#c9a84c;">Trust</span>, Driven by <span style="color:#c0392b;">Results</span></h1>
+      <p style="font-size:1rem;color:rgba(255,255,255,.65);line-height:1.8;">Hordstake is a regulated AI-powered staking and investment platform helping thousands of investors grow their crypto wealth every single day.</p>
+    </div>
+  </div>
+
+  <div style="max-width:1100px;margin:0 auto;padding:80px 24px;">
+    <!-- Mission -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:80px;" class="reveal">
+      <div>
+        <div style="font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#c0392b;margin-bottom:10px;">Our Mission</div>
+        <h2 style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#0b1f3a;margin-bottom:16px;">Making Smart Investing Accessible to Everyone</h2>
+        <p style="font-size:.95rem;color:#64748b;line-height:1.8;margin-bottom:16px;">At Hordstake, we believe that consistent, profitable investing shouldn't be reserved for the wealthy. Our AI-powered platform levels the playing field, giving everyday investors access to institutional-grade staking strategies.</p>
+        <p style="font-size:.95rem;color:#64748b;line-height:1.8;">We combine advanced artificial intelligence, deep market analysis, and military-grade security to protect and grow your capital — 24 hours a day, 7 days a week.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:16px;padding:24px;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🤖</div>
+          <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.88rem;">AI-Powered</div>
+          <div style="font-size:.78rem;color:#64748b;margin-top:4px;">Real-time market intelligence</div>
+        </div>
+        <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;padding:24px;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🔐</div>
+          <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.88rem;">Secure</div>
+          <div style="font-size:.78rem;color:#64748b;margin-top:4px;">Cold wallet protection</div>
+        </div>
+        <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:16px;padding:24px;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">⚡</div>
+          <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.88rem;">Fast Payouts</div>
+          <div style="font-size:.78rem;color:#64748b;margin-top:4px;">Within 24 hours</div>
+        </div>
+        <div style="background:#fefce8;border:1.5px solid #fef08a;border-radius:16px;padding:24px;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🌍</div>
+          <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:#0b1f3a;font-size:.88rem;">Global</div>
+          <div style="font-size:.78rem;color:#64748b;margin-top:4px;">100+ countries served</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div style="background:linear-gradient(135deg,#0b1f3a,#1a3a6e);border-radius:20px;padding:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;margin-bottom:80px;" class="reveal">
+      <div><div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#c9a84c;">1,800+</div><div style="font-size:.78rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Active Investors</div></div>
+      <div><div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#c9a84c;">$2.4M+</div><div style="font-size:.78rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Paid Out</div></div>
+      <div><div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#c9a84c;">100+</div><div style="font-size:.78rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Countries</div></div>
+      <div><div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#c9a84c;">99.8%</div><div style="font-size:.78rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Uptime</div></div>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center;" class="reveal">
+      <h2 style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:#0b1f3a;margin-bottom:16px;">Ready to Start Earning?</h2>
+      <p style="font-size:.95rem;color:#64748b;margin-bottom:28px;">Join thousands of investors already growing their wealth daily.</p>
+      <a href="{% url 'register' %}" class="btn-red" style="padding:14px 40px;border-radius:9px;font-size:.9rem;text-decoration:none;text-transform:uppercase;letter-spacing:.08em;">Create Free Account</a>
+    </div>
+  </div>
+</div>
+{% include 'core/footer.html' %}
+{% endblock %}

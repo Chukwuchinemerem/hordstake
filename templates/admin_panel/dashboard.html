@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard – Hordstake{% endblock %}
+{% block body %}
+<div class="admin-layout">
+  {% include 'admin_panel/sidebar.html' %}
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <h1 style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:#0b1f3a;">Admin Dashboard</h1>
+        <p style="font-size:.76rem;color:#94a3b8;margin-top:2px;">Platform overview · {{ request.user.username }}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        {% if pending_deposits > 0 %}
+        <a href="{% url 'admin_deposits' %}?status=pending" style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:.78rem;font-weight:700;color:#c0392b;text-decoration:none;">
+          ⬆ {{ pending_deposits }} Pending Deposit{{ pending_deposits|pluralize }}
+        </a>
+        {% endif %}
+        {% if pending_withdrawals > 0 %}
+        <a href="{% url 'admin_withdrawals' %}?status=pending" style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#fefce8;border:1px solid #fef08a;border-radius:8px;font-size:.78rem;font-weight:700;color:#ca8a04;text-decoration:none;">
+          ⬇ {{ pending_withdrawals }} Pending Withdrawal{{ pending_withdrawals|pluralize }}
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="padding:24px;">
+      <!-- KPIs -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;">
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Total Users</span>
+            <div style="width:34px;height:34px;background:#eff6ff;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;">👥</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#0b1f3a;">{{ total_users }}</div>
+          <div style="font-size:.74rem;color:#94a3b8;margin-top:4px;">+{{ new_users_today }} today</div>
+        </div>
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Total Deposited</span>
+            <div style="width:34px;height:34px;background:#f0fdf4;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;">💰</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#0b1f3a;">${{ total_deposited|floatformat:0 }}</div>
+          <div style="font-size:.74rem;color:#94a3b8;margin-top:4px;">Confirmed deposits</div>
+        </div>
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Total Withdrawn</span>
+            <div style="width:34px;height:34px;background:#fef2f2;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;">📤</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#c0392b;">${{ total_withdrawn|floatformat:0 }}</div>
+          <div style="font-size:.74rem;color:#94a3b8;margin-top:4px;">Approved withdrawals</div>
+        </div>
+        <div class="kpi-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;">Active Investments</span>
+            <div style="width:34px;height:34px;background:#fefce8;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;">📈</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:900;color:#0b1f3a;">{{ active_investments }}</div>
+          <div style="font-size:.74rem;color:#94a3b8;margin-top:4px;">${{ total_invested|floatformat:0 }} staked</div>
+        </div>
+      </div>
+
+      <!-- Send notification -->
+      <div class="card" style="padding:20px;margin-bottom:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <div style="font-size:.85rem;font-weight:700;color:#0b1f3a;flex-shrink:0;">📣 Broadcast Notification</div>
+        <form method="post" action="{% url 'admin_send_notification' %}" style="display:flex;align-items:center;gap:10px;flex:1;flex-wrap:wrap;">
+          {% csrf_token %}
+          <input type="hidden" name="target" value="all">
+          <input type="text" name="title" class="inp" placeholder="Notification title" required style="max-width:200px;">
+          <input type="text" name="message" class="inp" placeholder="Message to all users..." required style="flex:1;min-width:200px;">
+          <button type="submit" class="btn-navy" style="padding:10px 20px;border-radius:8px;font-size:.82rem;border:none;cursor:pointer;white-space:nowrap;">Send to All</button>
+        </form>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <!-- Recent Deposits -->
+        <div class="card" style="overflow:hidden;">
+          <div style="padding:16px 20px;border-bottom:1.5px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;">
+            <h3 style="font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:800;color:#0b1f3a;">Recent Deposits</h3>
+            <a href="{% url 'admin_deposits' %}" style="font-size:.76rem;font-weight:700;color:#c0392b;text-decoration:none;">View All →</a>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>User</th><th>Amount</th><th>Coin</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for d in recent_deposits %}
+              <tr>
+                <td style="font-weight:600;color:#0b1f3a;font-size:.83rem;">{{ d.user.username }}</td>
+                <td style="font-weight:700;font-size:.83rem;">${{ d.amount|floatformat:2 }}</td>
+                <td><span class="badge badge-navy" style="font-size:.66rem;">{{ d.coin }}</span></td>
+                <td><span class="badge {% if d.status == 'confirmed' %}badge-green{% elif d.status == 'rejected' %}badge-red{% else %}badge-yellow{% endif %}" style="font-size:.66rem;">{{ d.status|title }}</span></td>
+              </tr>
+              {% empty %}<tr><td colspan="4" style="text-align:center;padding:24px;color:#94a3b8;font-size:.83rem;">No deposits yet</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <!-- Recent Withdrawals -->
+        <div class="card" style="overflow:hidden;">
+          <div style="padding:16px 20px;border-bottom:1.5px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;">
+            <h3 style="font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:800;color:#0b1f3a;">Recent Withdrawals</h3>
+            <a href="{% url 'admin_withdrawals' %}" style="font-size:.76rem;font-weight:700;color:#c0392b;text-decoration:none;">View All →</a>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>User</th><th>Amount</th><th>Coin</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for w in recent_withdrawals %}
+              <tr>
+                <td style="font-weight:600;color:#0b1f3a;font-size:.83rem;">{{ w.user.username }}</td>
+                <td style="font-weight:700;font-size:.83rem;">${{ w.amount|floatformat:2 }}</td>
+                <td><span class="badge badge-navy" style="font-size:.66rem;">{{ w.coin }}</span></td>
+                <td><span class="badge {% if w.status == 'approved' %}badge-green{% elif w.status == 'rejected' %}badge-red{% else %}badge-yellow{% endif %}" style="font-size:.66rem;">{{ w.status|title }}</span></td>
+              </tr>
+              {% empty %}<tr><td colspan="4" style="text-align:center;padding:24px;color:#94a3b8;font-size:.83rem;">No withdrawals yet</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
